@@ -118,15 +118,18 @@
             }
 
             for (let i = 1; i <= count; i++) {
+                // multiple = 3: כרטיס חד-פעמי לכל המוסד (משימה אישית) בתוכנת צבירת הנקודות
                 tasks.push({
                     name: name, code: prefix + i,
-                    points: points, position: "| " + "עמדה " + numPosition, class: isClass
+                    points: points, position: "| " + "עמדה " + numPosition, class: isClass,
+                    multiple: 3
                 })
             }
         }
 
         function downLoadExcel(tasks, numPosition) {
-            var myFile = "uniqTasks" + numPosition + ".xlsx";
+            // קובץ עם אותו שם נדרס בהורדה, ולכן כשיש כמה עמדות מוסיפים את מספר העמדה
+            var myFile = (Number(document.getElementById('numPosition').value) > 1 ? "tasks" + numPosition : "tasks") + ".xlsx";
             var myWorkSheet = XLSX.utils.json_to_sheet(tasks);
             var myWorkBook = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(myWorkBook, myWorkSheet, "myWorkSheet");
